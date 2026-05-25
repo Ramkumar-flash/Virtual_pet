@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aetheria: Cosmic Virtual Pet Terminal</title>
+  <!-- Google Fonts: Space Grotesk (futuristic headers) and Plus Jakarta Sans (clean UI text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome for futuristic interface icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Space Canvas Overlay for particle stars -->
+  <canvas id="starfield-bg"></canvas>
+
+  <!-- Interactive Background Overlay for different purchased environments -->
+  <div id="ambient-overlay" class="nebula-bg"></div>
+
+  <!-- Main Game Wrapper -->
+  <main id="app-container">
+
+    <!-- PHASE 1: PET SELECT / ADOPTION TERMINAL -->
+    <section id="intro-screen" class="glass-panel active">
+      <div class="intro-header">
+        <div class="logo-orb">
+          <i class="fa-solid fa-shuttle-space cosmic-glow"></i>
+        </div>
+        <h1 class="glitch-text" data-text="AETHERIA">AETHERIA</h1>
+        <p class="subtitle">COSMIC COMPANION ADOPTION PROTOCOL</p>
+      </div>
+
+      <div class="intro-body">
+        <div class="form-group">
+          <label for="pet-name"><i class="fa-solid fa-signature"></i> DESIGNATE YOUR COMPANION'S NAME</label>
+          <input type="text" id="pet-name" placeholder="E.g., Orion, Nebula, Nova..." maxlength="15" autocomplete="off">
+        </div>
+
+        <h3 class="selection-title"><i class="fa-solid fa-dna"></i> SELECT COMPANION DNA STRAND</h3>
+        <div class="species-selector">
+          
+          <!-- Card: Nebula Dragon -->
+          <div class="species-card active" data-species="dragon">
+            <div class="card-glow"></div>
+            <div class="species-preview">
+              <!-- Inline Dragon Preview SVG -->
+              <svg viewBox="0 0 100 100" class="preview-svg dragon-svg">
+                <defs>
+                  <radialGradient id="dragGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#bf5aff" stop-opacity="0.6"/>
+                    <stop offset="100%" stop-color="#3d007c" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r="30" fill="url(#dragGlow)" class="glow-pulse"/>
+                <path d="M40 32 L44 20 L48 28 Z" fill="#df80ff"/>
+                <path d="M60 32 L56 20 L52 28 Z" fill="#df80ff"/>
+                <path d="M30 45 Q20 30 35 50 Z" fill="#9933ff" class="wing-left-anim"/>
+                <path d="M70 45 Q80 30 65 50 Z" fill="#9933ff" class="wing-right-anim"/>
+                <circle cx="50" cy="55" r="22" fill="#7a1aff"/>
+                <circle cx="43" cy="52" r="3" fill="#00ffff"/>
+                <circle cx="57" cy="52" r="3" fill="#00ffff"/>
+                <path d="M47 62 Q50 65 53 62" stroke="#ff33cc" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M50 77 Q60 85 70 80 Q75 77 72 75 Z" fill="#6600cc" class="tail-anim"/>
+              </svg>
+            </div>
+            <h4>NEBULA DRAGON</h4>
+            <span class="species-tag magic">Arcane / Gentle</span>
+            <p>A miniature celestial dragon that thrives on starry fuels and cosmic energy.</p>
+          </div>
+
+          <!-- Card: Astro-Cat -->
+          <div class="species-card" data-species="cat">
+            <div class="card-glow"></div>
+            <div class="species-preview">
+              <!-- Inline Cat Preview SVG -->
+              <svg viewBox="0 0 100 100" class="preview-svg cat-svg">
+                <defs>
+                  <radialGradient id="catGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#00ffd5" stop-opacity="0.6"/>
+                    <stop offset="100%" stop-color="#005544" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r="30" fill="url(#catGlow)" class="glow-pulse"/>
+                <path d="M32 35 L42 42 L34 50 Z" fill="#00ffd5"/>
+                <path d="M68 35 L58 42 L66 50 Z" fill="#00ffd5"/>
+                <circle cx="50" cy="56" r="18" fill="#00cca3"/>
+                <circle cx="50" cy="56" r="20" fill="none" stroke="#00ffd5" stroke-width="1.5" stroke-dasharray="3 1"/>
+                <circle cx="44" cy="54" r="3.5" fill="#ffffff"/>
+                <circle cx="56" cy="54" r="3.5" fill="#ffffff"/>
+                <polygon points="50,59 47,57 53,57" fill="#ff77a8"/>
+                <path d="M48 61 Q50 63 52 61" stroke="#ffffff" stroke-width="1" fill="none"/>
+              </svg>
+            </div>
+            <h4>ASTRO-CAT</h4>
+            <span class="species-tag tech">Tech / Playful</span>
+            <p>An agile stellar feline wearing a custom micro-gravitational glass helmet.</p>
+          </div>
+
+          <!-- Card: Quantum Slime -->
+          <div class="species-card" data-species="slime">
+            <div class="card-glow"></div>
+            <div class="species-preview">
+              <!-- Inline Slime Preview SVG -->
+              <svg viewBox="0 0 100 100" class="preview-svg slime-svg">
+                <defs>
+                  <radialGradient id="slimeGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ff0077" stop-opacity="0.6"/>
+                    <stop offset="100%" stop-color="#770033" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r="30" fill="url(#slimeGlow)" class="glow-pulse"/>
+                <path d="M28 65 Q25 45 50 40 Q75 45 72 65 Q70 75 50 75 Q30 75 28 65 Z" fill="#ff0077" class="slime-bounce"/>
+                <circle cx="42" cy="56" r="3" fill="#ffffff"/>
+                <circle cx="58" cy="56" r="3" fill="#ffffff"/>
+                <path d="M46 64 Q50 68 54 64" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <circle cx="36" cy="50" r="2" fill="#00ffff" class="bubble-anim-1"/>
+                <circle cx="64" cy="48" r="1.5" fill="#00ffff" class="bubble-anim-2"/>
+              </svg>
+            </div>
+            <h4>QUANTUM SLIME</h4>
+            <span class="species-tag anomaly">Cosmic / Jelly</span>
+            <p>A friendly, squishy quantum anomaly containing floating galaxies inside.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="intro-footer">
+        <button id="btn-adopt" class="glow-button"><i class="fa-solid fa-egg"></i> ACTIVATE ADOPTION PROTOCOL</button>
+      </div>
+    </section>
+
+    <!-- PHASE 2: MAIN COCKPIT DASHBOARD -->
+    <section id="main-dashboard" class="glass-panel">
+      
+      <!-- Top Status Header -->
+      <header class="dashboard-header">
+        <div class="pet-meta-info">
+          <div class="level-badge">
+            <span class="lvl-label">LVL</span>
+            <span id="pet-level" class="lvl-num">1</span>
+          </div>
+          <div class="name-status">
+            <h2 id="display-pet-name">Cosmo</h2>
+            <div class="xp-container">
+              <span class="xp-text">XP <span id="current-xp">0</span>/<span id="next-level-xp">100</span></span>
+              <div class="xp-bar-outer"><div id="xp-bar-fill"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="currency-panel">
+          <div class="stardust-display">
+            <i class="fa-solid fa-star stardust-glow"></i>
+            <span id="stardust-coins">100</span>
+            <span class="currency-label">STARDUST</span>
+          </div>
+          <button id="btn-open-shop" class="header-action-btn" title="Open Customization Shop">
+            <i class="fa-solid fa-store"></i>
+          </button>
+          <button id="btn-reset-pet" class="header-action-btn danger-hover" title="Reset Pet Terminal">
+            <i class="fa-solid fa-power-off"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Layout -->
+      <div class="dashboard-grid">
+        
+        <!-- Left Side: Interactive Pet Chamber -->
+        <div class="pet-chamber-panel">
+          <div class="chamber-theme-frame">
+            <!-- Floating Indicators Overlay -->
+            <div id="floating-indicators"></div>
+
+            <!-- Pet Interactive Bubble -->
+            <div id="pet-bubble" class="speech-bubble">Hello Captain! Let's explore.</div>
+
+            <!-- Pet Display Chamber -->
+            <div id="pet-display" class="pet-display-wrapper levitating">
+              
+              <!-- Custom Accessory Layer -->
+              <div id="accessory-layer"></div>
+
+              <!-- SVGs are dynamically loaded/toggled here by JavaScript -->
+              <div id="active-pet-svg-container"></div>
+            </div>
+
+            <!-- Dynamic Shadow and Star sparks below pet -->
+            <div class="pet-shadow"></div>
+            <div class="chamber-particles" id="chamber-particles"></div>
+          </div>
+
+          <!-- Live Activity Log Ticker -->
+          <div class="console-ticker">
+            <div class="console-icon"><i class="fa-solid fa-terminal"></i></div>
+            <div class="console-text-wrapper">
+              <p id="console-log-line">Adoption terminal complete. System online.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Vitals & Action Command Center -->
+        <div class="pet-control-panel">
+          
+          <!-- Vital Stats Panel -->
+          <div class="stats-card">
+            <h3><i class="fa-solid fa-heartpulse"></i> DIAGNOSTIC VITALS</h3>
+            
+            <div class="vital-row">
+              <div class="vital-label">
+                <span><i class="fa-solid fa-heart stat-health-icon"></i> HEALTH</span>
+                <span id="val-health">100%</span>
+              </div>
+              <div class="progress-container health-bg">
+                <div id="bar-health" class="bar-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <div class="vital-row">
+              <div class="vital-label">
+                <span><i class="fa-solid fa-cookie-bite stat-hunger-icon"></i> HUNGER</span>
+                <span id="val-hunger">100%</span>
+              </div>
+              <div class="progress-container hunger-bg">
+                <div id="bar-hunger" class="bar-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <div class="vital-row">
+              <div class="vital-label">
+                <span><i class="fa-solid fa-bolt stat-energy-icon"></i> ENERGY</span>
+                <span id="val-energy">100%</span>
+              </div>
+              <div class="progress-container energy-bg">
+                <div id="bar-energy" class="bar-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <div class="vital-row">
+              <div class="vital-label">
+                <span><i class="fa-solid fa-face-smile stat-happiness-icon"></i> HAPPINESS</span>
+                <span id="val-happiness">100%</span>
+              </div>
+              <div class="progress-container happiness-bg">
+                <div id="bar-happiness" class="bar-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Command Grid -->
+          <div class="command-card">
+            <h3><i class="fa-solid fa-gamepad"></i> ACTIONS COMMAND</h3>
+            
+            <div class="command-grid">
+              
+              <!-- Feed Option with Dropdown -->
+              <div class="action-dropdown-wrapper">
+                <button id="btn-feed-trigger" class="action-btn-main">
+                  <i class="fa-solid fa-utensils"></i>
+                  <span>FEED PET</span>
+                </button>
+                <div id="food-drawer" class="drawer-panel">
+                  <button class="food-item-btn" data-food="berry">
+                    <span class="food-icon">🍒</span>
+                    <div class="food-info">
+                      <span class="food-name">Cosmic Berry</span>
+                      <span class="food-benefit">+15 Hunger, +5 XP</span>
+                    </div>
+                  </button>
+                  <button class="food-item-btn" data-food="candy">
+                    <span class="food-icon">🍬</span>
+                    <div class="food-info">
+                      <span class="food-name">Star Candy</span>
+                      <span class="food-benefit">+30 Hunger, +10 Happy</span>
+                    </div>
+                  </button>
+                  <button class="food-item-btn" data-food="cookie">
+                    <span class="food-icon">🍪</span>
+                    <div class="food-info">
+                      <span class="food-name">Quantum Cookie</span>
+                      <span class="food-benefit">+45 Hunger, -10 Energy</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Play Mini-Game Button -->
+              <button id="btn-play-game" class="action-btn-main">
+                <i class="fa-solid fa-rocket"></i>
+                <span>PLAY GAME</span>
+              </button>
+
+              <!-- Sleep Button -->
+              <button id="btn-sleep" class="action-btn-main">
+                <i class="fa-solid fa-moon"></i>
+                <span id="sleep-text">SLEEP</span>
+              </button>
+
+              <!-- Train Companion -->
+              <button id="btn-train" class="action-btn-main">
+                <i class="fa-solid fa-dumbbell"></i>
+                <span>TRAIN XP</span>
+              </button>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- PHASE 4: MINI-GAME MODAL -->
+  <div id="game-modal" class="modal-overlay">
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-star stardust-glow"></i> STAR CATCHER MINI-GAME</h2>
+        <button class="modal-close" id="btn-close-game"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body game-body">
+        
+        <!-- Game Startup / Cover Screen -->
+        <div id="game-start-screen" class="game-overlay-panel">
+          <div class="game-logo"><i class="fa-solid fa-meteor cosmic-glow"></i></div>
+          <h3>PILOT THE STARSHIP</h3>
+          <p>Steer the starship using the <strong>LEFT/RIGHT Arrows</strong> (or tap left/right sides of the canvas) to catch <strong>Shining Gold Stars</strong> (+10 pts) while dodging <strong>Red Meteors</strong> (blocks energy!).</p>
+          <div class="difficulty-options">
+            <span class="diff-label">Select Difficulty:</span>
+            <button class="diff-btn active" data-speed="1">Cruise</button>
+            <button class="diff-btn" data-speed="1.6">Hyperdrive</button>
+          </div>
+          <button id="btn-start-game-loop" class="glow-button">LAUNCH FLIGHT</button>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="game-overlay-panel hidden">
+          <h2 class="alert-game-over">MISSION COMPLETE</h2>
+          <div class="score-summary-grid">
+            <div class="score-box">
+              <span class="score-num" id="end-score">0</span>
+              <span class="score-lbl">SCORE</span>
+            </div>
+            <div class="score-box highlight">
+              <span class="score-num" id="reward-coins">0</span>
+              <span class="score-lbl">COINS EARNED</span>
+            </div>
+          </div>
+          <p class="happiness-bonus"><i class="fa-solid fa-face-smile"></i> Pet Happiness +<span id="reward-happy">0</span>!</p>
+          <button id="btn-restart-game" class="glow-button">PLAY AGAIN</button>
+        </div>
+
+        <!-- Game Active Canvas Frame -->
+        <div class="canvas-wrapper">
+          <div class="game-ui-stats">
+            <div class="game-score"><i class="fa-solid fa-trophy"></i> Score: <span id="live-score">0</span></div>
+            <div class="game-lives"><i class="fa-solid fa-shield-halved"></i> Shields: <span id="live-lives">3</span></div>
+          </div>
+          <canvas id="game-canvas" width="600" height="400"></canvas>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 5: SHOP MODAL -->
+  <div id="shop-modal" class="modal-overlay">
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-store"></i> COSMIC CUSTOMIZATION SHOP</h2>
+        <div class="shop-currency">
+          <i class="fa-solid fa-star stardust-glow"></i>
+          <span id="shop-stardust-coins">100</span>
+        </div>
+        <button class="modal-close" id="btn-close-shop"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body shop-body">
+        
+        <!-- Shop Tabs Navigation -->
+        <div class="shop-tabs">
+          <button class="shop-tab-btn active" data-tab="accessories"><i class="fa-solid fa-hat-wizard"></i> HATS & SHADES</button>
+          <button class="shop-tab-btn" data-tab="scenes"><i class="fa-solid fa-panorama"></i> COCKPIT VIEWS</button>
+        </div>
+
+        <!-- Accessories Tab Grid -->
+        <div id="shop-tab-accessories" class="shop-tab-content active">
+          <div class="shop-grid">
+            
+            <!-- Item 1: Tiny Top Hat -->
+            <div class="shop-card" data-item-id="top_hat" data-price="30">
+              <span class="shop-card-icon">🎩</span>
+              <div class="shop-card-info">
+                <h4>Fancy Top Hat</h4>
+                <p>Adds 100% class and style to your companion.</p>
+              </div>
+              <button class="shop-buy-btn" data-price="30">
+                <i class="fa-solid fa-star"></i> 30
+              </button>
+            </div>
+
+            <!-- Item 2: Cyber Sunglasses -->
+            <div class="shop-card" data-item-id="shades" data-price="50">
+              <span class="shop-card-icon">🕶️</span>
+              <div class="shop-card-info">
+                <h4>Cyber Shades</h4>
+                <p>Cool neon visor for ultimate space swagger.</p>
+              </div>
+              <button class="shop-buy-btn" data-price="50">
+                <i class="fa-solid fa-star"></i> 50
+              </button>
+            </div>
+
+            <!-- Item 3: Royal Crown -->
+            <div class="shop-card" data-item-id="crown" data-price="120">
+              <span class="shop-card-icon">👑</span>
+              <div class="shop-card-info">
+                <h4>Starlight Crown</h4>
+                <p>An elegant tiara crafted from supernova crystals.</p>
+              </div>
+              <button class="shop-buy-btn" data-price="120">
+                <i class="fa-solid fa-star"></i> 120
+              </button>
+            </div>
+
+            <!-- Item 4: Cute Halo -->
+            <div class="shop-card" data-item-id="halo" data-price="80">
+              <span class="shop-card-icon">😇</span>
+              <div class="shop-card-info">
+                <h4>Celestial Halo</h4>
+                <p>A ring of pure plasma light floating overhead.</p>
+              </div>
+              <button class="shop-buy-btn" data-price="80">
+                <i class="fa-solid fa-star"></i> 80
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Scenes Tab Grid -->
+        <div id="shop-tab-scenes" class="shop-tab-content">
+          <div class="shop-grid">
+            
+            <!-- Scene 1: Cosmic Nebula (Default) -->
+            <div class="shop-card purchased equipped" data-scene-id="nebula" data-price="0">
+              <span class="shop-card-icon">🌌</span>
+              <div class="shop-card-info">
+                <h4>Nebula Cloud</h4>
+                <p>Gentle gaseous purple nebulae. (Starting scene)</p>
+              </div>
+              <button class="shop-buy-btn" data-price="0">Equipped</button>
+            </div>
+
+            <!-- Scene 2: Cyberpunk City -->
+            <div class="shop-card" data-scene-id="cyber" data-price="60">
+              <span class="shop-card-icon">🌆</span>
+              <div class="shop-card-info">
+                <h4>Neon City Grid</h4>
+                <p>Glow in the holographic lights of a synthwave grid.</p>
+              </div>
+              <button class="shop-buy-btn" data-price="60">
+                <i class="fa-solid fa-star"></i> 60
+              </button>
+            </div>
+
+            <!-- Scene 3: Deep Void -->
+            <div class="shop-card" data-scene-id="void" data-price="100">
+              <span class="shop-card-icon">🕳️</span>
+              <div class="shop-card-info">
+                <h4>Hyperion Void</h4>
+                <p>Peer directly into the event horizon of a black hole.</p>
+              </div>
+              <button class="shop-buy-btn" data-price="100">
+                <i class="fa-solid fa-star"></i> 100
+              </button>
+            </div>
+
+            <!-- Scene 4: Star Cluster -->
+            <div class="shop-card" data-scene-id="cluster" data-price="150">
+              <span class="shop-card-icon">✨</span>
+              <div class="shop-card-info">
+                <h4>Cosmic Sparkle</h4>
+                <p>Float through a highly dense, glittering star nebula.</p>
+              </div>
+              <button class="shop-buy-btn" data-price="150">
+                <i class="fa-solid fa-star"></i> 150
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Javascript files -->
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
